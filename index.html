@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priya Yadav | Full-Stack Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="nav-logo">&lt;Priya /&gt;</a>
+        <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#github">More Work</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <a href="https://github.com/priyayadav200" target="_blank" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+        <button class="nav-toggle" id="navToggle">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-badge">Full-Stack Developer</div>
+            <h1 class="hero-title">
+                Hi, I'm <span class="gradient-text">Priya Yadav</span>
+            </h1>
+            <p class="hero-subtitle">
+                I build <span class="typed-text" id="typedText"></span><span class="cursor">|</span>
+            </p>
+            <p class="hero-desc">
+                Passionate about crafting real-world web applications with clean code,
+                modern APIs, and user-first design. From live web scraping tools to
+                full-stack monitoring platforms &mdash; I turn ideas into production-ready software.
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="6">0</span>
+                    <span class="stat-label">Production Projects</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="12">0</span>
+                    <span class="stat-label">Technologies</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="8">0</span>
+                    <span class="stat-label">APIs Integrated</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="https://github.com/priyayadav200" target="_blank" class="btn btn-outline">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub Profile
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="code-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="code-title">portfolio.js</span>
+                </div>
+                <div class="code-body">
+                    <pre><code><span class="kw">const</span> <span class="var">developer</span> = {
+  <span class="key">name</span>: <span class="str">"Priya Yadav"</span>,
+  <span class="key">role</span>: <span class="str">"Full-Stack Developer"</span>,
+  <span class="key">skills</span>: [
+    <span class="str">"Node.js"</span>, <span class="str">"Express"</span>,
+    <span class="str">"React"</span>, <span class="str">"JavaScript"</span>,
+    <span class="str">"Puppeteer"</span>, <span class="str">"REST APIs"</span>
+  ],
+  <span class="key">passion</span>: <span class="str">"Building tools that<br>                solve real problems"</span>,
+  <span class="key">available</span>: <span class="bool">true</span>
+};</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <div class="mouse"><div class="wheel"></div></div>
+        <span>Scroll to explore</span>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Get to know me</span>
+            <h2 class="section-title">About Me</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text">
+                <p class="about-lead">
+                    I'm a <strong>Full-Stack Web Developer</strong> with a focus on building
+                    practical, real-world applications that solve genuine problems.
+                </p>
+                <p>
+                    My approach is hands-on &mdash; I don't just build CRUD apps. I create tools
+                    that scrape live data from websites using <strong>Puppeteer</strong>, integrate
+                    real APIs like <strong>OpenWeatherMap</strong> and <strong>Google Search</strong>,
+                    implement <strong>JWT authentication</strong>, and architect full monitoring
+                    platforms from scratch.
+                </p>
+                <p>
+                    Every project in my portfolio is production-ready with proper error handling,
+                    caching systems, responsive design, and clean architecture. I believe in
+                    writing code that's not just functional, but maintainable and scalable.
+                </p>
+                <div class="about-highlights">
+                    <div class="highlight">
+                        <div class="highlight-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        <div>
+                            <strong>Real-World Focus</strong>
+                            <span>Every project uses live APIs & real data</span>
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <div class="highlight-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <div>
+                            <strong>Full-Stack</strong>
+                            <span>Backend APIs to pixel-perfect frontends</span>
+                        </div>
+                    </div>
+                    <div class="highlight">
+                        <div class="highlight-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <div>
+                            <strong>Production-Ready</strong>
+                            <span>Auth, caching, error handling built-in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-card">
+                <div class="profile-card">
+                    <div class="profile-avatar">PY</div>
+                    <h3>Priya Yadav</h3>
+                    <p class="profile-role">Full-Stack Developer</p>
+                    <div class="profile-links">
+                        <a href="https://github.com/priyayadav200" target="_blank">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            GitHub
+                        </a>
+                    </div>
+                    <div class="profile-stats">
+                        <div><strong>17</strong><span>Repos</span></div>
+                        <div><strong>6</strong><span>Projects</span></div>
+                        <div><strong>5+</strong><span>Languages</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills" id="skills">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">What I work with</span>
+            <h2 class="section-title">Tech Stack & Skills</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3 class="skill-cat-title">Frontend</h3>
+                <div class="skill-items">
+                    <div class="skill-item"><div class="skill-icon si-js">JS</div><span>JavaScript</span></div>
+                    <div class="skill-item"><div class="skill-icon si-react">Re</div><span>React.js</span></div>
+                    <div class="skill-item"><div class="skill-icon si-next">Nx</div><span>Next.js</span></div>
+                    <div class="skill-item"><div class="skill-icon si-html">H5</div><span>HTML5</span></div>
+                    <div class="skill-item"><div class="skill-icon si-css">C3</div><span>CSS3</span></div>
+                    <div class="skill-item"><div class="skill-icon si-tw">Tw</div><span>Tailwind CSS</span></div>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-cat-title">Backend</h3>
+                <div class="skill-items">
+                    <div class="skill-item"><div class="skill-icon si-node">No</div><span>Node.js</span></div>
+                    <div class="skill-item"><div class="skill-icon si-express">Ex</div><span>Express.js</span></div>
+                    <div class="skill-item"><div class="skill-icon si-api">AP</div><span>REST APIs</span></div>
+                    <div class="skill-item"><div class="skill-icon si-jwt">JW</div><span>JWT Auth</span></div>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-cat-title">Tools & Libraries</h3>
+                <div class="skill-items">
+                    <div class="skill-item"><div class="skill-icon si-puppeteer">Pp</div><span>Puppeteer</span></div>
+                    <div class="skill-item"><div class="skill-icon si-cheerio">Ch</div><span>Cheerio</span></div>
+                    <div class="skill-item"><div class="skill-icon si-axios">Ax</div><span>Axios</span></div>
+                    <div class="skill-item"><div class="skill-icon si-git">Gt</div><span>Git & GitHub</span></div>
+                    <div class="skill-item"><div class="skill-icon si-canvas">Cv</div><span>Canvas API</span></div>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-cat-title">APIs & Integrations</h3>
+                <div class="skill-items">
+                    <div class="skill-item"><div class="skill-icon si-owm">OW</div><span>OpenWeatherMap</span></div>
+                    <div class="skill-item"><div class="skill-icon si-google">GS</div><span>Google Search API</span></div>
+                    <div class="skill-item"><div class="skill-icon si-autocomplete">GA</div><span>Google Autocomplete</span></div>
+                    <div class="skill-item"><div class="skill-icon si-tls">TL</div><span>Node.js TLS</span></div>
+                </div>
+            </div>
+            <div class="skill-category">
+                <h3 class="skill-cat-title">Other Languages</h3>
+                <div class="skill-items">
+                    <div class="skill-item"><div class="skill-icon si-java">Jv</div><span>Java (DSA)</span></div>
+                    <div class="skill-item"><div class="skill-icon si-python">Py</div><span>Python</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="projects" id="projects">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">My best work</span>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-desc">Each project is built from scratch with real APIs, proper architecture, and production-ready code.</p>
+        </div>
+        <div class="projects-grid">
+            <!-- PriceSnap -->
+            <a href="project-pricesnap.html" class="pcard" data-aos>
+                <div class="pcard-banner" style="background: linear-gradient(135deg, #f8cb46 0%, #ff642d 50%, #7b2ff7 100%)">
+                    <span class="pcard-num">01</span>
+                </div>
+                <div class="pcard-body">
+                    <div class="pcard-meta">
+                        <span class="project-status live">Live Scraping</span>
+                    </div>
+                    <h3>PriceSnap</h3>
+                    <p>Grocery price comparison across Blinkit, Zepto & BigBasket with real-time web scraping.</p>
+                    <div class="pcard-tags">
+                        <span>Puppeteer</span><span>Node.js</span><span>Cheerio</span><span>Express</span>
+                    </div>
+                    <span class="pcard-link">View Details &rarr;</span>
+                </div>
+            </a>
+            <!-- Weather Dashboard -->
+            <a href="project-weather.html" class="pcard" data-aos>
+                <div class="pcard-banner" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                    <span class="pcard-num">02</span>
+                </div>
+                <div class="pcard-body">
+                    <div class="pcard-meta">
+                        <span class="project-status api">4 APIs</span>
+                    </div>
+                    <h3>Weather Dashboard</h3>
+                    <p>Real-time weather with 5-day forecast, AQI tracking & interactive Canvas charts.</p>
+                    <div class="pcard-tags">
+                        <span>OpenWeatherMap</span><span>Canvas API</span><span>Node.js</span><span>Express</span>
+                    </div>
+                    <span class="pcard-link">View Details &rarr;</span>
+                </div>
+            </a>
+            <!-- SEO Pulse -->
+            <a href="project-seopulse.html" class="pcard" data-aos>
+                <div class="pcard-banner" style="background: linear-gradient(135deg, #ff642d 0%, #ff8f5e 100%)">
+                    <span class="pcard-num">03</span>
+                </div>
+                <div class="pcard-body">
+                    <div class="pcard-meta">
+                        <span class="project-status live">NLP + API</span>
+                    </div>
+                    <h3>SEO Pulse</h3>
+                    <p>Keyword research & Google rank tracker with NLP intent classification & clustering.</p>
+                    <div class="pcard-tags">
+                        <span>Google APIs</span><span>NLP</span><span>Jaccard</span><span>Node.js</span>
+                    </div>
+                    <span class="pcard-link">View Details &rarr;</span>
+                </div>
+            </a>
+            <!-- Cron Job Monitor -->
+            <a href="project-cronmonitor.html" class="pcard" data-aos>
+                <div class="pcard-banner" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%)">
+                    <span class="pcard-num">04</span>
+                </div>
+                <div class="pcard-body">
+                    <div class="pcard-meta">
+                        <span class="project-status auth">Authenticated</span>
+                    </div>
+                    <h3>Cron Job Monitor</h3>
+                    <p>DevOps monitoring platform with JWT auth, health scoring & incident tracking.</p>
+                    <div class="pcard-tags">
+                        <span>JWT</span><span>bcrypt</span><span>Canvas API</span><span>Express</span>
+                    </div>
+                    <span class="pcard-link">View Details &rarr;</span>
+                </div>
+            </a>
+            <!-- SSL Certificate Checker -->
+            <a href="project-ssl.html" class="pcard" data-aos>
+                <div class="pcard-banner" style="background: linear-gradient(135deg, #2196f3 0%, #21cbf3 100%)">
+                    <span class="pcard-num">05</span>
+                </div>
+                <div class="pcard-body">
+                    <div class="pcard-meta">
+                        <span class="project-status">Zero Ext. APIs</span>
+                    </div>
+                    <h3>SSL Certificate Checker</h3>
+                    <p>TLS/SSL inspection tool with security grading A+ to F & certificate chain analysis.</p>
+                    <div class="pcard-tags">
+                        <span>Node.js TLS</span><span>Crypto</span><span>Express</span>
+                    </div>
+                    <span class="pcard-link">View Details &rarr;</span>
+                </div>
+            </a>
+            <!-- Scholar Sync -->
+            <a href="project-scholarsync.html" class="pcard" data-aos>
+                <div class="pcard-banner" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">
+                    <span class="pcard-num">06</span>
+                </div>
+                <div class="pcard-body">
+                    <div class="pcard-meta">
+                        <span class="project-status auth">Authenticated</span>
+                    </div>
+                    <h3>Scholar Sync</h3>
+                    <p>School ERP &mdash; admissions, fees, attendance, report cards & hostel management.</p>
+                    <div class="pcard-tags">
+                        <span>JWT</span><span>bcrypt</span><span>Node.js</span><span>REST API</span>
+                    </div>
+                    <span class="pcard-link">View Details &rarr;</span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Other GitHub Projects -->
+<section class="github-projects" id="github">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">More on GitHub</span>
+            <h2 class="section-title">Other Projects & Learning</h2>
+            <p class="section-desc">Additional repositories showcasing my learning journey, experiments, and explorations.</p>
+        </div>
+        <div class="github-grid">
+            <a href="https://github.com/priyayadav200/calculator-website" target="_blank" class="github-card">
+                <div class="gh-card-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    <span class="gh-lang js">JavaScript</span>
+                </div>
+                <h4>Calculator Website</h4>
+                <p>Modern calculator built with Next.js and Tailwind CSS with automated install-and-run setup.</p>
+                <div class="gh-tags"><span>Next.js</span><span>Tailwind CSS</span><span>PostCSS</span></div>
+            </a>
+            <a href="https://github.com/priyayadav200/Kpi_project" target="_blank" class="github-card">
+                <div class="gh-card-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    <span class="gh-lang js">JavaScript</span>
+                </div>
+                <h4>KPI Dashboard</h4>
+                <p>Business performance metrics dashboard built with vanilla JavaScript, HTML5 & CSS3.</p>
+                <div class="gh-tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+            </a>
+            <a href="https://github.com/priyayadav200/Dsa-Assignment" target="_blank" class="github-card">
+                <div class="gh-card-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    <span class="gh-lang java">Java</span>
+                </div>
+                <h4>DSA Assignment</h4>
+                <p>Data Structures & Algorithms solutions in Java covering arrays, trees, sorting & searching.</p>
+                <div class="gh-tags"><span>Java</span><span>DSA</span><span>Algorithms</span></div>
+            </a>
+            <a href="https://github.com/priyayadav200/react-series" target="_blank" class="github-card">
+                <div class="gh-card-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    <span class="gh-lang react">React</span>
+                </div>
+                <h4>React Series</h4>
+                <p>Hands-on React.js learning: components, hooks, state management & modern patterns.</p>
+                <div class="gh-tags"><span>React.js</span><span>Hooks</span><span>Components</span></div>
+            </a>
+            <a href="https://github.com/priyayadav200/Javascript" target="_blank" class="github-card">
+                <div class="gh-card-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    <span class="gh-lang js">JavaScript</span>
+                </div>
+                <h4>JavaScript Fundamentals</h4>
+                <p>Core JS concepts: closures, promises, async/await, ES6+ features & DOM manipulation.</p>
+                <div class="gh-tags"><span>ES6+</span><span>Async</span><span>DOM</span></div>
+            </a>
+            <a href="https://github.com/priyayadav200/Projects" target="_blank" class="github-card">
+                <div class="gh-card-header">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                    <span class="gh-lang js">JavaScript</span>
+                </div>
+                <h4>Mini Projects</h4>
+                <p>Collection of web projects demonstrating various frontend and backend concepts.</p>
+                <div class="gh-tags"><span>JavaScript</span><span>Web Dev</span><span>Practice</span></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="contact-card">
+            <div class="contact-content">
+                <span class="section-tag">Get in touch</span>
+                <h2>Let's Build Something Together</h2>
+                <p>I'm currently looking for opportunities and ready to bring my full-stack skills to your team. Let's connect!</p>
+                <div class="contact-links">
+                    <a href="https://github.com/priyayadav200" target="_blank" class="contact-link">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <div>
+                            <strong>GitHub</strong>
+                            <span>github.com/priyayadav200</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-visual">
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <div class="code-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span>terminal</span>
+                    </div>
+                    <div class="terminal-body">
+                        <p><span class="prompt">$</span> git clone priya-yadav/hire-me</p>
+                        <p class="dim">Cloning into 'hire-me'...</p>
+                        <p class="dim">Resolving deltas: 100% (6/6), done.</p>
+                        <p><span class="prompt">$</span> cd hire-me && npm start</p>
+                        <p class="success">Ready to build amazing things!</p>
+                        <p class="cursor-line"><span class="prompt">$</span> <span class="blink">_</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <p>Designed & Built by <strong>Priya Yadav</strong> &mdash; 2026</p>
+            <p class="footer-sub">Full-Stack Developer Portfolio</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

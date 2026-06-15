@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Pulse - Priya Yadav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">&lt;Priya /&gt;</a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html#about">About</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="https://github.com/priyayadav200" target="_blank" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="project-detail">
+    <div class="container">
+        <a href="index.html#projects" class="back-link">&larr; Back to Projects</a>
+
+        <div class="detail-banner" style="background: linear-gradient(135deg, #ff642d 0%, #ff8f5e 100%)">
+            <div>
+                <h1>SEO Pulse</h1>
+                <p class="tagline">Keyword Research, Google Rank Tracking & NLP Intent Classification</p>
+            </div>
+            <div class="badges">
+                <span class="badge">NLP</span>
+                <span class="badge">Google APIs</span>
+                <span class="badge">SERP Scraping</span>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-main">
+                <div class="detail-section">
+                    <h2>What It Does</h2>
+                    <p>SEO Pulse is a <strong>full-stack SEO content audit and keyword research tool</strong> built to automate the tedious parts of search engine optimization. It combines keyword discovery via Google Autocomplete, SERP analysis from real Google results, and NLP-based intent classification.</p>
+                    <p>Think of it as a lightweight alternative to tools like Ahrefs or SEMrush &mdash; built from scratch with Node.js, focusing on <strong>keyword clustering, search intent detection, and content gap analysis</strong>.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Key Features</h2>
+                    <ul>
+                        <li><strong>Keyword Research Engine</strong> &mdash; Generates keyword suggestions using Google Autocomplete API with alphabet expansion (seed + a, seed + b, ... seed + z)</li>
+                        <li><strong>Search Intent Classification (NLP)</strong> &mdash; Classifies keywords as Informational, Navigational, Commercial, or Transactional using pattern-based NLP with weighted scoring</li>
+                        <li><strong>Google Rank Tracking</strong> &mdash; Checks where your URL ranks for target keywords by scraping Google SERPs (top 100 results)</li>
+                        <li><strong>Keyword Clustering</strong> &mdash; Groups related keywords using Jaccard similarity coefficient on tokenized n-grams</li>
+                        <li><strong>Content Audit</strong> &mdash; Analyzes existing page content: heading structure (H1-H6), word count, keyword density, meta tags</li>
+                        <li><strong>Competitor Analysis</strong> &mdash; Extracts top-ranking URLs for keywords and analyzes their heading structure, content length</li>
+                        <li><strong>SERP Feature Detection</strong> &mdash; Identifies featured snippets, People Also Ask, knowledge panels in search results</li>
+                        <li><strong>Export to CSV</strong> &mdash; Download all keyword data, rankings, and audit results as CSV files</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>NLP Intent Classification</h2>
+                    <p>The intent classifier uses a <strong>pattern-based NLP approach</strong> with weighted keyword matching. Each search query is scored against four intent categories:</p>
+                    <div class="code-snippet-box" style="margin-top: 16px">
+                        <code><span class="c-comment">// Intent classification logic</span>
+Informational: "how", "what", "why", "guide", "tutorial"
+  &rarr; Score: +2 per match
+
+Navigational: "login", "official", brand names
+  &rarr; Score: +3 per match (high confidence)
+
+Commercial: "best", "top", "review", "compare", "vs"
+  &rarr; Score: +2 per match
+
+Transactional: "buy", "price", "discount", "coupon", "cheap"
+  &rarr; Score: +2.5 per match
+
+<span class="c-comment">// Highest score wins, ties → Informational default</span>
+"best running shoes" &rarr; Commercial (score: 2)
+"buy nike air max"   &rarr; Transactional (score: 2.5)
+"how to tie shoes"   &rarr; Informational (score: 2)</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Keyword Clustering Algorithm</h2>
+                    <p>Groups semantically related keywords using the <strong>Jaccard similarity coefficient</strong>:</p>
+                    <ul>
+                        <li>Tokenizes each keyword into word-level n-grams</li>
+                        <li>Computes Jaccard index: |A &cap; B| / |A &cup; B| for each keyword pair</li>
+                        <li>Groups keywords with similarity above 0.3 threshold into clusters</li>
+                        <li>Each cluster gets a representative keyword (highest search volume)</li>
+                    </ul>
+                    <div class="code-snippet-box" style="margin-top: 16px">
+                        <code><span class="c-comment">// Jaccard similarity example</span>
+"best running shoes"  &rarr; tokens: {best, running, shoes}
+"best walking shoes"  &rarr; tokens: {best, walking, shoes}
+
+Intersection: {best, shoes} = 2
+Union: {best, running, walking, shoes} = 4
+Jaccard: 2/4 = 0.5 &rarr; Same cluster!</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Architecture</h2>
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="arch-icon">KW</div>
+                            <span>Seed keyword input</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">GA</div>
+                            <span>Google Autocomplete expansion</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">NL</div>
+                            <span>NLP intent classification</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">CL</div>
+                            <span>Jaccard clustering</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Challenges & Learnings</h2>
+                    <ul>
+                        <li><strong>Google Scraping Rate Limits</strong> &mdash; Google blocks rapid automated requests. Implemented request queuing with random delays (2-5s) between SERP fetches</li>
+                        <li><strong>NLP Without Libraries</strong> &mdash; Built intent classification from scratch without NLTK or spaCy. Learned the fundamentals of text classification, tokenization, and scoring</li>
+                        <li><strong>Handling 100+ Keywords</strong> &mdash; Batch processing with progress tracking for large keyword lists. Used async queues to prevent memory spikes</li>
+                        <li><strong>SERP HTML Parsing</strong> &mdash; Google's HTML structure is obfuscated with dynamic class names. Used content-based selectors and structural patterns instead</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Project Info</h3>
+                    <div class="info-row"><span class="label">Type</span><span class="value">SEO Tool</span></div>
+                    <div class="info-row"><span class="label">Role</span><span class="value">Solo Developer</span></div>
+                    <div class="info-row"><span class="label">Port</span><span class="value">localhost:3002</span></div>
+                    <div class="info-row"><span class="label">Keywords</span><span class="value">100+ per query</span></div>
+                    <div class="info-row"><span class="label">NLP</span><span class="value">Custom Built</span></div>
+                    <div class="project-links">
+                        <a href="https://github.com/priyayadav200" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            View Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">Google Autocomplete API</span>
+                        <span class="tech-tag">Google Search Scraping</span>
+                        <span class="tech-tag">Cheerio</span>
+                        <span class="tech-tag">Axios</span>
+                        <span class="tech-tag">NLP (Custom)</span>
+                        <span class="tech-tag">Jaccard Similarity</span>
+                        <span class="tech-tag">CSV Export</span>
+                        <span class="tech-tag">JavaScript ES6+</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>API Endpoints</h3>
+                    <div class="code-snippet-box">
+                        <code>GET  /api/keywords?seed=...
+GET  /api/rank-check?url=...&kw=...
+POST /api/audit
+GET  /api/serp?q=...
+GET  /api/clusters
+GET  /api/export/csv</code>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>How to Run</h3>
+                    <div class="code-snippet-box">
+                        <code>git clone github.com/priyayadav200
+cd seo-pulse
+npm install
+node server.js
+<span class="c-comment"># Open localhost:3002</span></code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <p>Designed & Built by <strong>Priya Yadav</strong> &mdash; 2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+</script>
+</body>
+</html>

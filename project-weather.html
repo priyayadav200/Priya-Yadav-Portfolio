@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Priya Yadav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">&lt;Priya /&gt;</a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html#about">About</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="https://github.com/priyayadav200" target="_blank" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="project-detail">
+    <div class="container">
+        <a href="index.html#projects" class="back-link">&larr; Back to Projects</a>
+
+        <div class="detail-banner" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+            <div>
+                <h1>Weather Dashboard</h1>
+                <p class="tagline">Real-Time Weather, 5-Day Forecast & Air Quality Index</p>
+            </div>
+            <div class="badges">
+                <span class="badge">4 APIs</span>
+                <span class="badge">Canvas Charts</span>
+                <span class="badge">Geolocation</span>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-main">
+                <div class="detail-section">
+                    <h2>What It Does</h2>
+                    <p>A comprehensive <strong>weather monitoring dashboard</strong> that pulls real-time data from the OpenWeatherMap API. It shows current conditions, a 5-day / 3-hour forecast, air quality index (AQI), and renders all charts using the <strong>HTML5 Canvas API</strong> &mdash; no chart libraries used.</p>
+                    <p>Users can search any city worldwide or use browser <strong>geolocation</strong> to auto-detect their location. The dashboard includes UV index, visibility, humidity, wind speed/direction, sunrise/sunset times, and atmospheric pressure.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Key Features</h2>
+                    <ul>
+                        <li><strong>Current Weather</strong> &mdash; Temperature (&#176;C/&#176;F toggle), feels-like, humidity, wind speed & direction, visibility, pressure</li>
+                        <li><strong>5-Day Forecast</strong> &mdash; 3-hour interval forecast with temperature trends, weather icons, and precipitation probability</li>
+                        <li><strong>Air Quality Index</strong> &mdash; AQI score (1-5 scale) with pollutant breakdown: PM2.5, PM10, NO2, SO2, CO, O3</li>
+                        <li><strong>Custom Canvas Charts</strong> &mdash; Temperature line chart, AQI bar chart, humidity gauge &mdash; all drawn with raw Canvas API, zero dependencies</li>
+                        <li><strong>Geolocation Detection</strong> &mdash; One-click "Use My Location" button using browser's Navigator.geolocation API</li>
+                        <li><strong>City Search with Autocomplete</strong> &mdash; Debounced search with city suggestions from OpenWeatherMap Geocoding API</li>
+                        <li><strong>Sunrise/Sunset Calculator</strong> &mdash; Shows golden hour times with visual day/night indicator</li>
+                        <li><strong>Responsive Design</strong> &mdash; Fully responsive from desktop to mobile with card-based layout</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Architecture</h2>
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="arch-icon">UI</div>
+                            <span>User enters city / uses GPS</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">Ex</div>
+                            <span>Express backend proxies API calls</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">OW</div>
+                            <span>OpenWeatherMap 4 endpoints hit</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">Cv</div>
+                            <span>Canvas renders charts</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 16px">The Express backend acts as an <strong>API proxy</strong> to keep the OpenWeatherMap API key secure on the server side. The frontend never directly calls the weather API &mdash; all requests go through our own REST endpoints.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Canvas Charts &mdash; No Libraries</h2>
+                    <p>Every chart in this dashboard is drawn from scratch using the <strong>HTML5 Canvas 2D API</strong>. No Chart.js, no D3, no external charting libraries. This demonstrates deep understanding of:</p>
+                    <ul>
+                        <li><strong>Canvas 2D Context</strong> &mdash; beginPath(), moveTo(), lineTo(), arc(), fillRect() for all shapes</li>
+                        <li><strong>Coordinate Math</strong> &mdash; Mapping data values to pixel positions with scale calculations</li>
+                        <li><strong>Gradient Fills</strong> &mdash; createLinearGradient() for temperature-based color transitions</li>
+                        <li><strong>Text Rendering</strong> &mdash; Axis labels, data point values, legend text with measureText()</li>
+                        <li><strong>Responsive Canvas</strong> &mdash; Dynamic resize based on container width with devicePixelRatio handling</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Challenges & Learnings</h2>
+                    <ul>
+                        <li><strong>API Key Security</strong> &mdash; Initially had key exposed in frontend JS. Moved to server-side proxy pattern to protect credentials</li>
+                        <li><strong>Canvas Responsiveness</strong> &mdash; Canvas doesn't auto-resize like HTML. Implemented ResizeObserver to redraw on container resize</li>
+                        <li><strong>Rate Limiting</strong> &mdash; Free OpenWeatherMap tier has 60 calls/min. Added server-side caching to reduce redundant calls</li>
+                        <li><strong>Timezone Handling</strong> &mdash; Each city has different timezone offset. Used API's timezone field to show correct local time</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Project Info</h3>
+                    <div class="info-row"><span class="label">Type</span><span class="value">Full-Stack Dashboard</span></div>
+                    <div class="info-row"><span class="label">Role</span><span class="value">Solo Developer</span></div>
+                    <div class="info-row"><span class="label">Port</span><span class="value">localhost:3001</span></div>
+                    <div class="info-row"><span class="label">API Calls</span><span class="value">4 Endpoints</span></div>
+                    <div class="info-row"><span class="label">Charts</span><span class="value">Custom Canvas</span></div>
+                    <div class="project-links">
+                        <a href="https://github.com/priyayadav200/weather-dashboard" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            View Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">OpenWeatherMap API</span>
+                        <span class="tech-tag">HTML5 Canvas</span>
+                        <span class="tech-tag">Geolocation API</span>
+                        <span class="tech-tag">Axios</span>
+                        <span class="tech-tag">JavaScript ES6+</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">REST API</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>APIs Used</h3>
+                    <div class="info-row"><span class="label">Current Weather</span><span class="value">api/weather</span></div>
+                    <div class="info-row"><span class="label">5-Day Forecast</span><span class="value">api/forecast</span></div>
+                    <div class="info-row"><span class="label">Air Quality</span><span class="value">api/air-pollution</span></div>
+                    <div class="info-row"><span class="label">Geocoding</span><span class="value">api/geo</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>How to Run</h3>
+                    <div class="code-snippet-box">
+                        <code>git clone github.com/priyayadav200/weather-dashboard
+cd weather-dashboard
+npm install
+<span class="c-comment"># Add OWM API key to .env</span>
+node server.js
+<span class="c-comment"># Open localhost:3001</span></code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <p>Designed & Built by <strong>Priya Yadav</strong> &mdash; 2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+</script>
+</body>
+</html>

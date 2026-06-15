@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PriceSnap - Priya Yadav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">&lt;Priya /&gt;</a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html#about">About</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="https://github.com/priyayadav200" target="_blank" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="project-detail">
+    <div class="container">
+        <a href="index.html#projects" class="back-link">&larr; Back to Projects</a>
+
+        <div class="detail-banner" style="background: linear-gradient(135deg, #f8cb46 0%, #ff642d 50%, #7b2ff7 100%)">
+            <div>
+                <h1>PriceSnap</h1>
+                <p class="tagline">Grocery Price Comparison &mdash; Blinkit vs Zepto vs BigBasket</p>
+            </div>
+            <div class="badges">
+                <span class="badge">Live Scraping</span>
+                <span class="badge">Real-Time</span>
+                <span class="badge">Smart Cart</span>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-main">
+                <div class="detail-section">
+                    <h2>What It Does</h2>
+                    <p>PriceSnap is a <strong>real-time grocery price comparison tool</strong> that scrapes live product prices from India's top 3 quick-commerce platforms &mdash; Blinkit, Zepto, and BigBasket &mdash; and shows you where each item is cheapest.</p>
+                    <p>Instead of manually opening 3 apps to compare prices, PriceSnap does it in one search. It also features a <strong>Smart Cart algorithm</strong> that splits your shopping cart across platforms to get the absolute lowest total.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Key Features</h2>
+                    <ul>
+                        <li><strong>Live Web Scraping</strong> &mdash; Puppeteer-driven headless browser scrapes real prices from Blinkit, Zepto & BigBasket in real-time</li>
+                        <li><strong>Smart Cart Optimizer</strong> &mdash; Algorithm splits your cart across platforms to minimize total cost, showing per-platform breakdown</li>
+                        <li><strong>Price Bar Visualization</strong> &mdash; Color-coded bars (Blinkit yellow, Zepto purple, BigBasket green) with "BEST" tag on cheapest option</li>
+                        <li><strong>150+ Product Database</strong> &mdash; Fallback database of Indian grocery products (Amul, Tata, Fortune, etc.) when scraping is unavailable</li>
+                        <li><strong>Smart Caching</strong> &mdash; 2-hour TTL cache stored in JSON to avoid re-scraping the same query</li>
+                        <li><strong>Category Browsing</strong> &mdash; 10 categories: Dairy, Atta & Flour, Rice & Dal, Oils, Snacks, Beverages, Personal Care, Cleaning, Baby Care, Spices</li>
+                        <li><strong>Live vs Database Badge</strong> &mdash; Shows "LIVE from websites" or "From database" so users know the data source</li>
+                        <li><strong>Cross-Platform Matching</strong> &mdash; Jaccard similarity algorithm matches same products across different platform naming conventions</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>How The Scraping Works</h2>
+                    <p>The scraper uses <strong>Puppeteer</strong> (headless Chrome) because Blinkit, Zepto, and BigBasket are all SPAs (Single Page Applications) &mdash; their product data loads via JavaScript, so traditional HTTP scraping with Axios/Cheerio returns empty pages.</p>
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="arch-icon">Q</div>
+                            <span>User searches "Milk"</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">Pp</div>
+                            <span>Puppeteer opens 3 browser tabs</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">JS</div>
+                            <span>Waits for JS to render products</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">DB</div>
+                            <span>Extracts name, price, unit</span>
+                        </div>
+                    </div>
+                    <div class="code-snippet-box" style="margin-top: 20px">
+                        <code><span class="c-comment">// Scraper navigates to actual platform URLs</span>
+await page.goto('https://blinkit.com/s/?q=milk');
+await page.goto('https://www.zeptonow.com/search?query=milk');
+await page.goto('https://www.bigbasket.com/ps/?q=milk');
+
+<span class="c-comment">// Waits for product cards to render (SPA)</span>
+await page.waitForSelector('[class*="Product"]');
+
+<span class="c-comment">// Extracts structured data from DOM</span>
+const products = await page.evaluate(() => {
+  return [...document.querySelectorAll('.product-card')]
+    .map(el => ({
+      name: el.querySelector('.name')?.innerText,
+      price: parseFloat(el.querySelector('.price')?.innerText),
+      unit: el.querySelector('.unit')?.innerText
+    }));
+});</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Smart Cart Algorithm</h2>
+                    <p>When you add multiple items to your cart, the Smart Cart feature analyzes all items across all 3 platforms and finds the <strong>optimal split</strong> &mdash; buy some items from Blinkit, others from Zepto, rest from BigBasket &mdash; to get the cheapest possible total.</p>
+                    <ul>
+                        <li>Compares each cart item's price across all available platforms</li>
+                        <li>Assigns each item to the cheapest platform</li>
+                        <li>Shows per-platform subtotals and total savings vs buying everything from one store</li>
+                        <li>Visual modal with platform-colored sections</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Challenges & Learnings</h2>
+                    <ul>
+                        <li><strong>SPA Scraping</strong> &mdash; Initial attempt with Axios/Cheerio returned empty HTML. Learned that modern e-commerce sites are SPAs requiring headless browsers</li>
+                        <li><strong>Anti-Bot Protection</strong> &mdash; Blinkit and Zepto have aggressive bot detection. Implemented user-agent rotation and request delays</li>
+                        <li><strong>Price Parsing</strong> &mdash; Each platform formats prices differently (&#x20B9;45, &#x20B9; 45.00, MRP &#x20B9;50). Built regex-based extraction</li>
+                        <li><strong>Product Matching</strong> &mdash; "Amul Taaza Toned Milk 500ml" on Blinkit vs "Amul Taaza Milk - Toned, 500 ml" on BigBasket. Used Jaccard similarity for fuzzy matching</li>
+                        <li><strong>Caching Strategy</strong> &mdash; Scraping takes 10-15 seconds. Implemented 2-hour TTL JSON cache to balance freshness with speed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Project Info</h3>
+                    <div class="info-row"><span class="label">Type</span><span class="value">Full-Stack Web App</span></div>
+                    <div class="info-row"><span class="label">Role</span><span class="value">Solo Developer</span></div>
+                    <div class="info-row"><span class="label">Port</span><span class="value">localhost:3003</span></div>
+                    <div class="info-row"><span class="label">Products</span><span class="value">150+ Items</span></div>
+                    <div class="info-row"><span class="label">Platforms</span><span class="value">3 (Live Scrape)</span></div>
+                    <div class="project-links">
+                        <a href="https://github.com/priyayadav200/price-snap" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            View Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">Puppeteer</span>
+                        <span class="tech-tag">Cheerio</span>
+                        <span class="tech-tag">Axios</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">REST API</span>
+                        <span class="tech-tag">JSON Cache</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>APIs & Data Sources</h3>
+                    <div class="info-row"><span class="label">Blinkit</span><span class="value">blinkit.com</span></div>
+                    <div class="info-row"><span class="label">Zepto</span><span class="value">zeptonow.com</span></div>
+                    <div class="info-row"><span class="label">BigBasket</span><span class="value">bigbasket.com</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>API Endpoints</h3>
+                    <div class="code-snippet-box">
+                        <code>GET /api/search?q=milk
+GET /api/products
+GET /api/categories
+POST /api/cart/add
+PUT /api/cart/update
+DELETE /api/cart/:id
+GET /api/smart-cart</code>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>How to Run</h3>
+                    <div class="code-snippet-box">
+                        <code>git clone github.com/priyayadav200/price-snap
+cd price-snap
+npm install
+node server.js
+<span class="c-comment"># Open localhost:3003</span></code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <p>Designed & Built by <strong>Priya Yadav</strong> &mdash; 2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+</script>
+</body>
+</html>
