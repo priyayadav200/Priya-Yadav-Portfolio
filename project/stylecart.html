@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleCart - Priya Yadav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">&lt;Priya /&gt;</a>
+        <div class="nav-links" id="navLinks">
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#skills">Skills</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#contact">Contact</a>
+        </div>
+        <a href="https://github.com/priyayadav200" target="_blank" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="project-detail">
+    <div class="container">
+        <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+
+        <div class="detail-banner" style="background: linear-gradient(135deg, #ec4899 0%, #f472b6 50%, #fb923c 100%)">
+            <div>
+                <h1>StyleCart</h1>
+                <p class="tagline">Fashion E-Commerce Store &mdash; 10 DSA Concepts Powering Real Shopping Features</p>
+            </div>
+            <div class="badges">
+                <span class="badge">10 DSA Concepts</span>
+                <span class="badge">JWT Auth</span>
+                <span class="badge">45 Products</span>
+                <a href="http://localhost:3013" target="_blank" class="detail-demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Launch Live Demo</a>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-main">
+                <div class="detail-section">
+                    <h2>What It Does</h2>
+                    <p>StyleCart is a <strong>Myntra-inspired fashion e-commerce store</strong> with 45 products across Men, Women, Kids, and Accessories categories. Every feature &mdash; from search autocomplete to product recommendations &mdash; is powered by a real data structure or algorithm.</p>
+                    <p>The search bar uses a <strong>Trie</strong> for instant autocomplete. Products are stored in a <strong>HashMap</strong> for O(1) lookups. Sorting uses <strong>MergeSort</strong> (stable) and <strong>QuickSort</strong> with a compare endpoint. Price filtering uses <strong>Binary Search</strong>, and the "Customers Also Bought" section uses a <strong>Graph with BFS</strong> traversal across 43 product relationship edges.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>DSA Concepts Used (10)</h2>
+                    <p>Each algorithm solves a real e-commerce problem &mdash; the same patterns used by actual shopping platforms.</p>
+                    <ul>
+                        <li><strong>Trie (Prefix Tree)</strong> &mdash; Autocomplete search. Each node stores a character, enabling fast prefix lookups for product names, brands, and tags. Typing "road" instantly returns all Roadster products in O(m) where m = prefix length</li>
+                        <li><strong>HashMap</strong> &mdash; Custom implementation with 64 buckets and chaining for collisions. Provides O(1) average-case lookups for products, users, carts, and wishlists instead of scanning through arrays</li>
+                        <li><strong>MergeSort</strong> &mdash; Stable sorting for the product listing. When two products have the same price, MergeSort preserves their original order. Used for price-low, price-high, rating, and popularity sorting</li>
+                        <li><strong>QuickSort</strong> &mdash; Alternative sorting available through the sort-compare endpoint. Both algorithms run on the same data so you can compare their output and verify stability differences</li>
+                        <li><strong>Binary Search</strong> &mdash; Price range filtering. Products are sorted by price, then binary search finds the boundaries of the requested price range in O(log n) instead of scanning all 45 products</li>
+                        <li><strong>MaxHeap (Priority Queue)</strong> &mdash; "Top Rated Products" endpoint. Products are inserted into a max-heap by rating, then extracted to get the top-k highest rated products in O(k log n)</li>
+                        <li><strong>Stack (LIFO)</strong> &mdash; Navigation history tracking. Every page view is pushed onto the user's history stack. "Go back" pops the most recent page. Peek shows the current page without removing it</li>
+                        <li><strong>Queue (FIFO)</strong> &mdash; Order processing pipeline. When a user places an order, it enters the queue. Orders are processed in the sequence they were placed &mdash; first order in, first order out</li>
+                        <li><strong>Graph + BFS</strong> &mdash; Product recommendations. 43 edges connect related products in an adjacency list. BFS from any product traverses to depth 2, finding "Customers Also Bought" suggestions with distance tracking</li>
+                        <li><strong>Two Pointer</strong> &mdash; "Find a Pair Within Budget" feature. Products are sorted by price, left pointer starts at cheapest, right at most expensive. Move pointers inward to find all pairs that sum to the target budget</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>How the Trie Search Works</h2>
+                    <p>The Trie is built at server startup by inserting every product name, brand, and tag. When a user types in the search bar, the frontend sends the prefix to the API, which traverses the Trie to find all matching completions.</p>
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="arch-icon">T</div>
+                            <span>Build Trie from 45 product names, brands, tags</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">P</div>
+                            <span>User types prefix, traverse Trie to matching node</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">DFS</div>
+                            <span>Collect all words below the prefix node</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">R</div>
+                            <span>Return matched products with brand info</span>
+                        </div>
+                    </div>
+                    <div class="code-snippet-box" style="margin-top: 20px">
+                        <code><span class="c-comment">// Trie — Prefix Tree for Autocomplete</span>
+class TrieNode {
+  constructor() {
+    this.children = {};
+    this.isEnd = false;
+    this.productIds = new Set();
+  }
+}
+
+class Trie {
+  insert(word, productId) {
+    let node = this.root;
+    for (const ch of word.toLowerCase()) {
+      if (!node.children[ch])
+        node.children[ch] = new TrieNode();
+      node = node.children[ch];
+      node.productIds.add(productId);
+    }
+    node.isEnd = true;
+  }
+
+  search(prefix) {
+    let node = this.root;
+    for (const ch of prefix.toLowerCase()) {
+      if (!node.children[ch]) return [];
+      node = node.children[ch];
+    }
+    return [...node.productIds]; <span class="c-comment">// O(m) traverse</span>
+  }
+}</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>How the Recommendation Graph Works</h2>
+                    <p>Products are connected through 43 edges representing "frequently bought together" relationships. When viewing a product, BFS traverses up to depth 2 to find related products, showing how closely connected they are.</p>
+                    <div class="code-snippet-box">
+                        <code><span class="c-comment">// Graph BFS — Product Recommendations</span>
+bfs(startId, maxDepth = 2) {
+  const visited = new Set();
+  const queue = [{ id: startId, depth: 0 }];
+  const result = [];
+  visited.add(startId);
+
+  while (queue.length > 0) {
+    const { id, depth } = queue.shift();
+    if (depth > 0) result.push({ id, depth });
+    if (depth >= maxDepth) continue;
+
+    const neighbors = this.adjacencyList.get(id) || [];
+    for (const neighborId of neighbors) {
+      if (!visited.has(neighborId)) {
+        visited.add(neighborId);
+        queue.push({ id: neighborId, depth: depth + 1 });
+      }
+    }
+  }
+  return result; <span class="c-comment">// products with distance from source</span>
+}</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Store Features</h2>
+                    <p>Built as a <strong>complete SPA</strong> with a Myntra-like UI. Every interaction maps to a backend algorithm.</p>
+                    <ul>
+                        <li><strong>Product Catalog</strong> &mdash; 45 products across 4 categories with real Indian fashion brands (Roadster, HRX, Anouk, Libas, Allen Solly, etc.). Paginated grid with 2-column layout</li>
+                        <li><strong>Search Autocomplete</strong> &mdash; Live dropdown powered by Trie. Searches across product names, brands, and tags simultaneously</li>
+                        <li><strong>Category Filtering</strong> &mdash; Quick-filter chips for Men, Women, Kids, Accessories. Shows product count per category</li>
+                        <li><strong>Multi-Sort</strong> &mdash; Sort by price (low/high), rating, popularity, discount. Each sort is a separate MergeSort call with different comparators</li>
+                        <li><strong>Product Detail Page</strong> &mdash; Size and color selection, add-to-bag, wishlist toggle. Shows product metadata and tags</li>
+                        <li><strong>Shopping Cart</strong> &mdash; Slide-out drawer with quantity controls, subtotal/savings/total calculation, and place order</li>
+                        <li><strong>Recommendations</strong> &mdash; "Customers Also Bought" section using Graph BFS with depth badges showing connection distance</li>
+                        <li><strong>Pair Budget Finder</strong> &mdash; Enter a budget amount, Two Pointer finds all product pairs that fit within it</li>
+                        <li><strong>Auth System</strong> &mdash; Login/signup with JWT tokens and bcrypt password hashing. 3 pre-seeded test users</li>
+                        <li><strong>DSA Concepts Grid</strong> &mdash; Bottom section listing all 10 algorithms with descriptions, complexity, and API endpoints</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Challenges &amp; Learnings</h2>
+                    <ul>
+                        <li><strong>Trie vs Simple Filter</strong> &mdash; A basic array filter would work for 45 products, but the Trie demonstrates how search scales. With 10,000 products, Trie search remains O(m) while filter becomes O(n*m)</li>
+                        <li><strong>Graph Modeling for Recommendations</strong> &mdash; Deciding which products to connect required thinking about real shopping behavior. Products in the same category and price range are more likely to be co-purchased</li>
+                        <li><strong>Stable Sort Matters</strong> &mdash; When sorting by price, products with the same price should keep their original order (by rating). MergeSort guarantees this; QuickSort does not</li>
+                        <li><strong>Two Pointer Efficiency</strong> &mdash; The brute-force approach to find pairs is O(n^2). Two Pointer on a sorted array brings it down to O(n) with a single pass</li>
+                        <li><strong>MaxHeap for Top-K</strong> &mdash; Getting top-rated products by sorting is O(n log n). MaxHeap extraction gives top-k in O(k log n), which is faster when k is small relative to n</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Project Info</h3>
+                    <div class="info-row"><span class="label">Type</span><span class="value">Full-Stack + DSA</span></div>
+                    <div class="info-row"><span class="label">Role</span><span class="value">Solo Developer</span></div>
+                    <div class="info-row"><span class="label">Port</span><span class="value">localhost:3013</span></div>
+                    <div class="info-row"><span class="label">Products</span><span class="value">45</span></div>
+                    <div class="info-row"><span class="label">Categories</span><span class="value">4</span></div>
+                    <div class="info-row"><span class="label">Brands</span><span class="value">15+</span></div>
+                    <div class="info-row"><span class="label">Algorithms</span><span class="value">10 DSA</span></div>
+                    <div class="info-row"><span class="label">Endpoints</span><span class="value">20+</span></div>
+                    <div class="project-links">
+                        <a href="https://github.com/priyayadav200/stylecart" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            View Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">REST API</span>
+                        <span class="tech-tag">JWT</span>
+                        <span class="tech-tag">bcrypt</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>DSA Concepts (10)</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Trie</span>
+                        <span class="tech-tag">HashMap</span>
+                        <span class="tech-tag">MergeSort</span>
+                        <span class="tech-tag">QuickSort</span>
+                        <span class="tech-tag">Binary Search</span>
+                        <span class="tech-tag">MaxHeap</span>
+                        <span class="tech-tag">Stack</span>
+                        <span class="tech-tag">Queue</span>
+                        <span class="tech-tag">Graph + BFS</span>
+                        <span class="tech-tag">Two Pointer</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Complexity Table</h3>
+                    <div class="info-row"><span class="label">Trie Search</span><span class="value">O(m)</span></div>
+                    <div class="info-row"><span class="label">HashMap</span><span class="value">O(1) avg</span></div>
+                    <div class="info-row"><span class="label">MergeSort</span><span class="value">O(n log n)</span></div>
+                    <div class="info-row"><span class="label">Binary Search</span><span class="value">O(log n)</span></div>
+                    <div class="info-row"><span class="label">MaxHeap Top-K</span><span class="value">O(k log n)</span></div>
+                    <div class="info-row"><span class="label">Stack/Queue</span><span class="value">O(1)</span></div>
+                    <div class="info-row"><span class="label">Graph BFS</span><span class="value">O(V + E)</span></div>
+                    <div class="info-row"><span class="label">Two Pointer</span><span class="value">O(n)</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>API Endpoints</h3>
+                    <div class="code-snippet-box">
+                        <code>POST /api/auth/login
+POST /api/auth/signup
+GET  /api/products
+GET  /api/products/:id
+GET  /api/search?q=road
+GET  /api/products/top-rated
+GET  /api/products/sort-compare
+GET  /api/products/price-range
+GET  /api/products/pair-budget
+GET  /api/recommendations/:id
+GET  /api/cart
+POST /api/cart/add
+PUT  /api/cart/update
+DEL  /api/cart/remove/:id
+GET  /api/wishlist
+POST /api/wishlist/toggle
+POST /api/orders/place
+GET  /api/orders
+POST /api/history/push
+GET  /api/history
+GET  /api/dsa-concepts
+GET  /api/analytics</code>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>How to Run</h3>
+                    <div class="code-snippet-box">
+                        <code>git clone github.com/priyayadav200/stylecart
+cd stylecart
+npm install
+node server.js
+<span class="c-comment"># Open localhost:3013</span></code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <p>Designed & Built by <strong>Priya Yadav</strong> &mdash; 2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+</script>
+</body>
+</html>

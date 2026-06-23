@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholar Sync - Priya Yadav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-logo">&lt;Priya /&gt;</a>
+        <div class="nav-links" id="navLinks">
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#skills">Skills</a>
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#contact">Contact</a>
+        </div>
+        <a href="https://github.com/priyayadav200" target="_blank" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="project-detail">
+    <div class="container">
+        <a href="../index.html#projects" class="back-link">&larr; Back to Projects</a>
+
+        <div class="detail-banner" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">
+            <div>
+                <h1>Scholar Sync</h1>
+                <p class="tagline">School ERP &mdash; Admissions, Fees, Attendance & Report Cards</p>
+            </div>
+            <div class="badges">
+                <span class="badge">JWT Auth</span>
+                <span class="badge">Full CRUD</span>
+                <span class="badge">Multi-Module</span>
+                <a href="http://localhost:3012" target="_blank" class="detail-demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Launch Live Demo</a>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-main">
+                <div class="detail-section">
+                    <h2>What It Does</h2>
+                    <p>Scholar Sync is a complete <strong>School Enterprise Resource Planning (ERP) system</strong> that digitizes the core operations of a school &mdash; from student admissions and fee management to daily attendance tracking, report card generation, and hostel management.</p>
+                    <p>It's a <strong>role-based platform</strong> with JWT authentication where administrators can manage every aspect of school operations from a single dashboard. Think of it as a mini version of what schools like DPS or Ryan International use &mdash; built from scratch.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Modules & Features</h2>
+                    <ul>
+                        <li><strong>Student Admissions</strong> &mdash; Full registration form with personal details, parent info, class assignment, admission date, and document tracking</li>
+                        <li><strong>Class Management</strong> &mdash; Class 1 to 12 with sections (A, B, C), class teacher assignment, student capacity tracking, and subject mapping</li>
+                        <li><strong>Fee Management</strong> &mdash; Class-wise fee structure setup, fee collection with receipt generation, pending fee tracking, and payment history per student</li>
+                        <li><strong>Attendance System</strong> &mdash; Daily attendance marking (Present/Absent/Late), monthly attendance reports, and percentage calculations per student</li>
+                        <li><strong>Report Cards</strong> &mdash; Subject-wise marks entry, grade calculation (A1-E2), total/percentage, class rank, and printable report card view</li>
+                        <li><strong>Hostel Management</strong> &mdash; Room allocation, bed assignment, hostel fee tracking, room capacity management</li>
+                        <li><strong>Dashboard Analytics</strong> &mdash; Total students, admissions this month, fee collection stats, attendance overview with Canvas charts</li>
+                        <li><strong>Search & Filter</strong> &mdash; Search students by name/roll, filter by class/section, sort by admission date or name</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>System Architecture</h2>
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="arch-icon">UI</div>
+                            <span>Admin Dashboard (SPA)</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">JW</div>
+                            <span>JWT Auth Layer</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">Ex</div>
+                            <span>Express REST API (25+ endpoints)</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">DB</div>
+                            <span>JSON File Storage</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 16px">The frontend acts as a <strong>Single Page Application</strong> with client-side routing. All data flows through authenticated REST API calls. The backend uses JSON file-based storage with atomic write operations to prevent data corruption.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Fee Management Deep Dive</h2>
+                    <p>The fee module is the most complex part of the system:</p>
+                    <ul>
+                        <li><strong>Fee Structure Setup</strong> &mdash; Admin sets class-wise fee amounts: Tuition, Lab, Library, Sports, Transport (each configurable)</li>
+                        <li><strong>Fee Collection</strong> &mdash; Records payment with date, amount, mode (Cash/Online/Cheque), and generates receipt number</li>
+                        <li><strong>Pending Tracking</strong> &mdash; Auto-calculates pending fees by comparing structure vs collected amount per student</li>
+                        <li><strong>Reports</strong> &mdash; Class-wise collection summary, defaulter list, monthly/quarterly fee reports</li>
+                    </ul>
+                    <div class="code-snippet-box" style="margin-top: 16px">
+                        <code><span class="c-comment">// Fee calculation logic</span>
+const feeStructure = {
+  class: "10",
+  tuition: 5000,
+  lab: 1500,
+  library: 500,
+  sports: 800,
+  transport: 2000,
+  total: 9800  // per month
+};
+
+<span class="c-comment">// Pending = (months * total) - collected</span>
+const pending = (currentMonth * feeStructure.total)
+  - student.totalPaid;
+
+<span class="c-comment">// Receipt generation</span>
+const receipt = {
+  receiptNo: `SCH-${Date.now()}`,
+  studentId, amount, date, mode,
+  collectedBy: req.user.name
+};</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Report Card System</h2>
+                    <p>The report card module handles the full grading workflow:</p>
+                    <ul>
+                        <li>Subject-wise marks entry for each exam (Unit Test, Half Yearly, Annual)</li>
+                        <li>Automatic grade calculation following CBSE grading scale (A1: 91-100, A2: 81-90, etc.)</li>
+                        <li>Total marks, percentage, and class rank computation</li>
+                        <li>Printable report card view with school header, student photo placeholder, and teacher remarks</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Challenges & Learnings</h2>
+                    <ul>
+                        <li><strong>Complex Data Relationships</strong> &mdash; Students belong to classes, classes have subjects, subjects have marks, marks generate report cards. Managing these relationships in JSON files required careful ID-based linking</li>
+                        <li><strong>Atomic File Writes</strong> &mdash; Concurrent API requests could corrupt JSON files. Implemented write locks and temp-file-then-rename pattern for data safety</li>
+                        <li><strong>Fee Calculation Edge Cases</strong> &mdash; Mid-year admissions, partial payments, fee waivers, sibling discounts. Each required special handling in the calculation logic</li>
+                        <li><strong>Role-Based Access</strong> &mdash; Different users see different modules. JWT payload carries role info, middleware checks permissions per route</li>
+                        <li><strong>Scaling JSON Storage</strong> &mdash; With 500+ students, JSON file reads became slow. Implemented in-memory caching with file-sync on write</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Project Info</h3>
+                    <div class="info-row"><span class="label">Type</span><span class="value">School ERP System</span></div>
+                    <div class="info-row"><span class="label">Role</span><span class="value">Solo Developer</span></div>
+                    <div class="info-row"><span class="label">Auth</span><span class="value">JWT + bcrypt</span></div>
+                    <div class="info-row"><span class="label">Modules</span><span class="value">6 Core Modules</span></div>
+                    <div class="info-row"><span class="label">Endpoints</span><span class="value">25+ REST APIs</span></div>
+                    <div class="project-links">
+                        <a href="https://github.com/priyayadav200/scholar-sync" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            View Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">JWT</span>
+                        <span class="tech-tag">bcrypt</span>
+                        <span class="tech-tag">JavaScript ES6+</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">REST API</span>
+                        <span class="tech-tag">JSON Storage</span>
+                        <span class="tech-tag">Canvas API</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Modules</h3>
+                    <div class="info-row"><span class="label">Admissions</span><span class="value">CRUD + Search</span></div>
+                    <div class="info-row"><span class="label">Classes</span><span class="value">1-12, Sections</span></div>
+                    <div class="info-row"><span class="label">Fees</span><span class="value">Collection + Reports</span></div>
+                    <div class="info-row"><span class="label">Attendance</span><span class="value">Daily + Monthly</span></div>
+                    <div class="info-row"><span class="label">Report Cards</span><span class="value">Grades + Rank</span></div>
+                    <div class="info-row"><span class="label">Hostel</span><span class="value">Room Allocation</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Key API Endpoints</h3>
+                    <div class="code-snippet-box">
+                        <code>POST /api/auth/register
+POST /api/auth/login
+GET  /api/students
+POST /api/students
+GET  /api/classes
+POST /api/fees/collect
+GET  /api/fees/pending/:id
+POST /api/attendance/mark
+GET  /api/attendance/:id
+POST /api/report-card
+GET  /api/dashboard/stats</code>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>How to Run</h3>
+                    <div class="code-snippet-box">
+                        <code>git clone github.com/priyayadav200/scholar-sync
+cd scholar-sync
+npm install
+node server.js
+<span class="c-comment"># Open localhost:3000</span>
+<span class="c-comment"># Register admin → Login → Manage</span></code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <p>Designed & Built by <strong>Priya Yadav</strong> &mdash; 2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+</script>
+</body>
+</html>

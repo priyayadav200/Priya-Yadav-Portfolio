@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Priya Yadav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">&lt;Priya /&gt;</a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html#about">About</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="https://github.com/priyayadav200" target="_blank" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="project-detail">
+    <div class="container">
+        <a href="index.html#projects" class="back-link">&larr; Back to Projects</a>
+
+        <div class="detail-banner" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%)">
+            <div>
+                <h1>TaskFlow</h1>
+                <p class="tagline">Project Management API &amp; Dashboard &mdash; 18 DSA Concepts in One Project</p>
+            </div>
+            <div class="badges">
+                <span class="badge">18 DSA Concepts</span>
+                <span class="badge">JWT Auth</span>
+                <span class="badge">REST API</span>
+                <a href="http://localhost:3009" target="_blank" class="detail-demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Launch Live Demo</a>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-main">
+                <div class="detail-section">
+                    <h2>What It Does</h2>
+                    <p>TaskFlow is a <strong>full-stack project management API with an interactive dashboard</strong> where every feature is powered by a real data structure or algorithm. It has 3 projects, 15 tasks with dependency relationships, 5 team members, and 20+ REST API endpoints.</p>
+                    <p>What makes it different from a regular CRUD app: the task sorting uses <strong>Merge Sort</strong>, dependency tracking uses a <strong>Graph with BFS/DFS/Topological Sort</strong>, priority scheduling uses a <strong>MinHeap</strong>, undo/redo uses a <strong>Stack</strong>, and every module in the dashboard has a "Concept Used Here" panel explaining which data structure is being used and why.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>DSA Concepts Used (18)</h2>
+                    <p>Each concept maps naturally to a real project management feature &mdash; nothing is forced.</p>
+                    <ul>
+                        <li><strong>HashMap</strong> &mdash; Custom implementation with 64 buckets and hash function <code>(hash * 31 + charCode) % 64</code>. Used for O(1) lookup of tasks, projects, and users by ID instead of scanning arrays</li>
+                        <li><strong>Stack (LIFO)</strong> &mdash; Undo/Redo system. Every create, update, and delete action is pushed to the undo stack. Undo pops from undo and pushes to redo. Max size 50 to prevent memory overflow</li>
+                        <li><strong>Queue (FIFO)</strong> &mdash; Notification and API log queue. Events enter from the back, are read from the front. Uses a front pointer instead of array.shift() for O(1) dequeue</li>
+                        <li><strong>Doubly Linked List</strong> &mdash; Task edit history. Each node has prev/next pointers. Can traverse forward (oldest first) or backward (newest first). Append is O(1) via tail pointer</li>
+                        <li><strong>Binary Search</strong> &mdash; Find all tasks due before a given date. Tasks are sorted by deadline first, then binary search finds the rightmost task whose deadline &le; target in O(log n)</li>
+                        <li><strong>Merge Sort</strong> &mdash; Stable sorting for the task list. When two tasks have the same priority, Merge Sort preserves their original order (stability). Used for all task listing API calls</li>
+                        <li><strong>Quick Sort</strong> &mdash; Analytics sorting. Available as an alternative sorting algorithm. The dashboard has a Sorting Lab module where you can run both and compare results side-by-side</li>
+                        <li><strong>Graph (Adjacency List)</strong> &mdash; Task dependencies form a Directed Acyclic Graph. If task B depends on task A, there is an edge A &rarr; B</li>
+                        <li><strong>BFS (Breadth-First Search)</strong> &mdash; Starting from any task, BFS traverses all tasks that depend on it, both direct and transitive dependencies</li>
+                        <li><strong>DFS (Depth-First Search)</strong> &mdash; Cycle detection. Uses a recursion stack &mdash; if we visit a node already in the current recursion path, there is a circular dependency</li>
+                        <li><strong>Topological Sort (Kahn's Algorithm)</strong> &mdash; Finds a valid execution order for tasks. Starts with tasks that have zero dependencies (in-degree 0), processes them, reduces neighbors' in-degree</li>
+                        <li><strong>MinHeap (Priority Queue)</strong> &mdash; Task scheduling. The highest-priority task sits at the root. Extracting it takes O(log n) and the next-highest bubbles up automatically</li>
+                        <li><strong>Greedy Algorithm</strong> &mdash; Auto-assign unassigned tasks. For each task (sorted by priority), assign to the team member with the fewest current tasks &mdash; locally optimal choice</li>
+                        <li><strong>LRU Cache</strong> &mdash; Project detail caching with capacity 20. Uses JavaScript Map's insertion-order property. On access, delete and re-insert to move to end. Evict first entry when full</li>
+                        <li><strong>Two Pointer</strong> &mdash; Find pairs of tasks whose estimated hours sum to a target. Sort by hours, place left at start and right at end, move pointers based on sum comparison</li>
+                        <li><strong>Sliding Window</strong> &mdash; Calculate productivity over fixed time windows. Slide a window of K days across completion dates to see how many tasks were completed per period</li>
+                        <li><strong>Token Bucket (Rate Limiting)</strong> &mdash; API protection middleware. 30 tokens that refill at 1 token/second. Each request costs 1 token. Returns 429 when bucket is empty</li>
+                        <li><strong>JWT + bcrypt</strong> &mdash; Authentication middleware. bcrypt hashes passwords with salt rounds = 10. JWT signs tokens with 24h expiry. Middleware chain: rate limit &rarr; logger &rarr; auth</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>How the Dependency Graph Works</h2>
+                    <p>Tasks form a <strong>DAG (Directed Acyclic Graph)</strong> stored as an adjacency list. The dashboard lets you select any task and see its full dependency chain, detect cycles, and view the topological execution order.</p>
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="arch-icon">G</div>
+                            <span>Build DAG from 15 tasks with dependency edges</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">BFS</div>
+                            <span>Find all tasks that depend on selected task</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">DFS</div>
+                            <span>Check for circular dependencies</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">TS</div>
+                            <span>Kahn's algorithm gives valid execution order</span>
+                        </div>
+                    </div>
+                    <div class="code-snippet-box" style="margin-top: 20px">
+                        <code><span class="c-comment">// Topological Sort — Kahn's Algorithm</span>
+topologicalSort() {
+  <span class="c-comment">// Calculate in-degree for each node</span>
+  const inDegree = new Map();
+  for (const node of this.adjacencyList.keys())
+    inDegree.set(node, 0);
+  for (const [, neighbors] of this.adjacencyList)
+    for (const n of neighbors)
+      inDegree.set(n, (inDegree.get(n) || 0) + 1);
+
+  <span class="c-comment">// Start with nodes that have no dependencies</span>
+  const queue = [];
+  for (const [node, deg] of inDegree)
+    if (deg === 0) queue.push(node);
+
+  <span class="c-comment">// Process queue — remove node, reduce neighbors</span>
+  const order = [];
+  while (queue.length > 0) {
+    const current = queue.shift();
+    order.push(current);
+    for (const neighbor of this.adjacencyList.get(current)) {
+      inDegree.set(neighbor, inDegree.get(neighbor) - 1);
+      if (inDegree.get(neighbor) === 0) queue.push(neighbor);
+    }
+  }
+  <span class="c-comment">// If order.length !== total nodes → cycle exists</span>
+  return order;
+}</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>How the HashMap Works</h2>
+                    <p>Instead of using JavaScript's built-in Map, this project implements a <strong>custom HashMap from scratch</strong> with 64 buckets and chaining for collision handling. Every task, project, and user lookup goes through this structure.</p>
+                    <div class="code-snippet-box">
+                        <code><span class="c-comment">// Custom HashMap — built from scratch, not using JS Map</span>
+class HashMap {
+  constructor() {
+    this.size = 64;
+    this.buckets = new Array(64).fill(null).map(() => []);
+  }
+  _hash(key) {
+    let hash = 0;
+    for (const ch of String(key))
+      hash = (hash * 31 + ch.charCodeAt(0)) % this.size;
+    return hash;
+  }
+  get(key) {
+    const pair = this.buckets[this._hash(key)]
+      .find(([k]) => k === key);
+    return pair ? pair[1] : undefined; <span class="c-comment">// O(1) avg</span>
+  }
+}
+<span class="c-comment">// Usage: tasks.get('t5') → jumps to bucket, returns task object</span></code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Dashboard Features</h2>
+                    <p>The dashboard has <strong>10 interactive modules</strong>, each with a "Concept Used Here" panel that explains the data structure being used and shows the actual code.</p>
+                    <ul>
+                        <li><strong>Overview</strong> &mdash; Stats grid with task counts, hours, and status breakdown. Concept panel explains HashMap</li>
+                        <li><strong>Projects</strong> &mdash; Project cards with progress bars. LRU Cache stats shown live</li>
+                        <li><strong>Tasks</strong> &mdash; Full CRUD with filtering by status/project, sorting by priority/deadline/title. Create, start, complete, and delete tasks with undo/redo support</li>
+                        <li><strong>Team</strong> &mdash; Member cards with task counts. Greedy auto-assign button distributes unassigned tasks</li>
+                        <li><strong>Dependency Graph</strong> &mdash; Select any task to see BFS dependents, cycle detection, and topological execution order</li>
+                        <li><strong>Priority Queue</strong> &mdash; Visual heap showing tasks ordered by priority. Extract from heap to see next tasks</li>
+                        <li><strong>Sorting Lab</strong> &mdash; Run Merge Sort and Quick Sort side-by-side on the same data and compare results</li>
+                        <li><strong>Binary Search</strong> &mdash; Date picker to find all tasks due before a given date using binary search on sorted deadlines</li>
+                        <li><strong>Two Pointer</strong> &mdash; Enter target hours to find task pairs that sum to that number</li>
+                        <li><strong>Analytics</strong> &mdash; Status/project/priority breakdowns with progress bars. Sliding window productivity calculator</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Challenges &amp; Learnings</h2>
+                    <ul>
+                        <li><strong>Custom HashMap vs JS Map</strong> &mdash; Built the HashMap from scratch to demonstrate the concept. The hash function <code>(hash * 31 + charCode) % 64</code> is the same approach Java uses in String.hashCode()</li>
+                        <li><strong>Stable vs Unstable Sorting</strong> &mdash; Discovered that Array.sort() in some JS engines is unstable. Built Merge Sort to guarantee stability when sorting tasks by priority</li>
+                        <li><strong>Cycle Detection in Dependencies</strong> &mdash; Used DFS with a recursion stack (not just a visited set). A node in the visited set but not in the recursion stack means it was already fully processed &mdash; not a cycle</li>
+                        <li><strong>Queue Front Pointer Optimization</strong> &mdash; Array.shift() is O(n) because all elements move. Using a front pointer makes dequeue O(1), with periodic compaction when the pointer passes halfway</li>
+                        <li><strong>LRU Cache with Map</strong> &mdash; JavaScript Map preserves insertion order, so delete + re-insert effectively moves an item to the "most recently used" position without needing a separate doubly linked list</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Project Info</h3>
+                    <div class="info-row"><span class="label">Type</span><span class="value">Full-Stack + DSA</span></div>
+                    <div class="info-row"><span class="label">Role</span><span class="value">Solo Developer</span></div>
+                    <div class="info-row"><span class="label">Port</span><span class="value">localhost:3009</span></div>
+                    <div class="info-row"><span class="label">Projects</span><span class="value">3</span></div>
+                    <div class="info-row"><span class="label">Tasks</span><span class="value">15 (seed)</span></div>
+                    <div class="info-row"><span class="label">Members</span><span class="value">5</span></div>
+                    <div class="info-row"><span class="label">Algorithms</span><span class="value">18 DSA</span></div>
+                    <div class="info-row"><span class="label">Endpoints</span><span class="value">20+</span></div>
+                    <div class="project-links">
+                        <a href="https://github.com/priyayadav200/taskflow" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            View Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">REST API</span>
+                        <span class="tech-tag">JWT</span>
+                        <span class="tech-tag">bcrypt</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>DSA Concepts (18)</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HashMap</span>
+                        <span class="tech-tag">Stack</span>
+                        <span class="tech-tag">Queue</span>
+                        <span class="tech-tag">Linked List</span>
+                        <span class="tech-tag">Binary Search</span>
+                        <span class="tech-tag">Merge Sort</span>
+                        <span class="tech-tag">Quick Sort</span>
+                        <span class="tech-tag">Graph</span>
+                        <span class="tech-tag">BFS</span>
+                        <span class="tech-tag">DFS</span>
+                        <span class="tech-tag">Topo Sort</span>
+                        <span class="tech-tag">MinHeap</span>
+                        <span class="tech-tag">Greedy</span>
+                        <span class="tech-tag">LRU Cache</span>
+                        <span class="tech-tag">Two Pointer</span>
+                        <span class="tech-tag">Sliding Window</span>
+                        <span class="tech-tag">Token Bucket</span>
+                        <span class="tech-tag">JWT + bcrypt</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Complexity Table</h3>
+                    <div class="info-row"><span class="label">HashMap</span><span class="value">O(1) avg</span></div>
+                    <div class="info-row"><span class="label">Stack/Queue</span><span class="value">O(1)</span></div>
+                    <div class="info-row"><span class="label">Binary Search</span><span class="value">O(log n)</span></div>
+                    <div class="info-row"><span class="label">Merge Sort</span><span class="value">O(n log n)</span></div>
+                    <div class="info-row"><span class="label">Graph BFS/DFS</span><span class="value">O(V + E)</span></div>
+                    <div class="info-row"><span class="label">Heap Extract</span><span class="value">O(log n)</span></div>
+                    <div class="info-row"><span class="label">LRU Cache</span><span class="value">O(1)</span></div>
+                    <div class="info-row"><span class="label">Two Pointer</span><span class="value">O(n)</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>API Endpoints</h3>
+                    <div class="code-snippet-box">
+                        <code>POST /api/auth/login
+POST /api/auth/signup
+GET  /api/projects
+GET  /api/tasks?sortBy=priority
+POST /api/tasks
+PUT  /api/tasks/:id
+DEL  /api/tasks/:id
+POST /api/undo
+POST /api/redo
+GET  /api/tasks/:id/dependencies
+GET  /api/tasks/next/priority
+POST /api/tasks/auto-assign
+GET  /api/tasks/due-before/:date
+GET  /api/tasks/hour-pairs/:hrs
+GET  /api/analytics/productivity
+GET  /api/history
+GET  /api/notifications
+GET  /api/analytics
+GET  /api/cache/stats
+GET  /api/members
+GET  /api/dsa-concepts</code>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>How to Run</h3>
+                    <div class="code-snippet-box">
+                        <code>git clone github.com/priyayadav200/taskflow
+cd taskflow
+npm install
+node server.js
+<span class="c-comment"># Open localhost:3009</span></code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <p>Designed & Built by <strong>Priya Yadav</strong> &mdash; 2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+</script>
+</body>
+</html>

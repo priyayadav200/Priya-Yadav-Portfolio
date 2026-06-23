@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDelivery - Priya Yadav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">&lt;Priya /&gt;</a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html#about">About</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="https://github.com/priyayadav200" target="_blank" class="nav-github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+        </a>
+        <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<section class="project-detail">
+    <div class="container">
+        <a href="index.html#projects" class="back-link">&larr; Back to Projects</a>
+
+        <div class="detail-banner" style="background: linear-gradient(135deg, #FF642D 0%, #ff8f5e 50%, #ffb347 100%)">
+            <div>
+                <h1>SmartDelivery</h1>
+                <p class="tagline">Food Delivery &amp; Dispatch System &mdash; Powered by 7 DSA Algorithms</p>
+            </div>
+            <div class="badges">
+                <span class="badge">DSA Algorithms</span>
+                <span class="badge">15 Restaurants</span>
+                <span class="badge">Interactive Learning</span>
+                <a href="http://localhost:3006" target="_blank" class="detail-demo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> Launch Live Demo</a>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-main">
+                <div class="detail-section">
+                    <h2>What It Does</h2>
+                    <p>SmartDelivery is a <strong>full-stack food delivery platform</strong> (like Zomato/Swiggy) that doesn't just show restaurants &mdash; it uses <strong>7 real DSA algorithms</strong> under the hood for search, dispatch, routing, and recommendations.</p>
+                    <p>What makes it unique: every algorithm has a <strong>"How It Works" learning panel</strong> that visually explains the data structure being used. Plus, every UI component has a <strong>Code Tip button</strong> explaining the CSS/JS concept behind it &mdash; making it a learning tool for anyone studying DSA or web development.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h2>DSA Algorithms Used</h2>
+                    <p>Each algorithm is not just implemented &mdash; it's explained with interactive panels showing step-by-step how the data structure works.</p>
+                    <ul>
+                        <li><strong>Trie Data Structure</strong> &mdash; Autocomplete search for restaurants and dishes. As you type "Pan", the Trie traverses nodes P→A→N and returns "Paneer Tikka", "Pani Puri", "Pancakes" in O(k) time where k = prefix length</li>
+                        <li><strong>MinHeap</strong> &mdash; Rider dispatch system. When an order comes in, the MinHeap finds the nearest available rider by extracting the minimum distance rider in O(log n) time</li>
+                        <li><strong>MaxHeap</strong> &mdash; Trending restaurants. Restaurants are ranked by order count using a MaxHeap, so the most-ordered restaurant is always at the top in O(1) access</li>
+                        <li><strong>Graph + Dijkstra's Algorithm</strong> &mdash; Route planning across a 12-node city graph. Finds shortest delivery path with weighted edges representing real distances between locations</li>
+                        <li><strong>Queue (FIFO)</strong> &mdash; Order processing. Orders enter the queue in sequence and are dispatched first-come-first-served, demonstrating FIFO with enqueue/dequeue operations</li>
+                        <li><strong>Greedy Algorithm</strong> &mdash; Multi-delivery optimization. When a rider has multiple orders, the greedy approach picks the nearest undelivered destination at each step</li>
+                        <li><strong>HashMap</strong> &mdash; Restaurant and menu lookup by ID, user recommendations based on order history, and O(1) average-case access for all data retrieval</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>How Trie Search Works</h2>
+                    <p>The autocomplete search builds a <strong>Trie</strong> (prefix tree) from all restaurant names and menu items at server startup. Each node stores a character, and paths from root to leaves form complete words.</p>
+                    <div class="arch-flow">
+                        <div class="arch-step">
+                            <div class="arch-icon">T</div>
+                            <span>Build Trie from 15 restaurants + 51 menu items</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">Q</div>
+                            <span>User types "Bi" in search</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">DFS</div>
+                            <span>Traverse B→I, DFS all children</span>
+                        </div>
+                        <div class="arch-arrow"></div>
+                        <div class="arch-step">
+                            <div class="arch-icon">R</div>
+                            <span>Return "Biryani Hub", "Biryani", "Bites Cafe"</span>
+                        </div>
+                    </div>
+                    <div class="code-snippet-box" style="margin-top: 20px">
+                        <code><span class="c-comment">// Trie Node structure</span>
+class TrieNode {
+  constructor() {
+    this.children = {};  <span class="c-comment">// HashMap of char → TrieNode</span>
+    this.isEnd = false;
+    this.data = null;    <span class="c-comment">// Restaurant/dish object</span>
+  }
+}
+
+<span class="c-comment">// Search with prefix - O(k + m)</span>
+<span class="c-comment">// k = prefix length, m = number of matches</span>
+search(prefix) {
+  let node = this.root;
+  for (const char of prefix.toLowerCase()) {
+    if (!node.children[char]) return [];
+    node = node.children[char];
+  }
+  return this.collectAll(node); <span class="c-comment">// DFS from here</span>
+}</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>How Dijkstra's Routing Works</h2>
+                    <p>The city is modeled as a <strong>weighted undirected graph</strong> with 12 nodes (locations) and edges representing distances. When a delivery order comes in, Dijkstra's algorithm finds the shortest path from restaurant to customer.</p>
+                    <div class="code-snippet-box">
+                        <code><span class="c-comment">// 12-node city graph with weighted edges</span>
+const cityGraph = {
+  "Connaught Place": { "Karol Bagh": 3, "Rajiv Chowk": 1 },
+  "Karol Bagh": { "Connaught Place": 3, "Punjabi Bagh": 4 },
+  "Rajiv Chowk": { "Lajpat Nagar": 5, "Hauz Khas": 6 },
+  ...
+};
+
+<span class="c-comment">// Dijkstra with priority queue (MinHeap)</span>
+function dijkstra(graph, source, destination) {
+  const dist = {};   <span class="c-comment">// shortest distance to each node</span>
+  const prev = {};   <span class="c-comment">// previous node in optimal path</span>
+  const pq = new MinHeap();
+  pq.insert({ node: source, dist: 0 });
+  <span class="c-comment">// ... relaxation loop</span>
+}</code>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Interactive Learning Features</h2>
+                    <p>This project doubles as a <strong>learning platform</strong> with two types of educational overlays:</p>
+                    <ul>
+                        <li><strong>"How It Works" Panels (DSA)</strong> &mdash; Collapsible panels on each module (Search, Dispatch, Routing, Orders, Trending) that visually explain the algorithm with step-by-step breakdowns, complexity analysis, and pseudocode</li>
+                        <li><strong>Code Tip Buttons (HTML/CSS/JS)</strong> &mdash; Small &lt;/&gt; buttons on every UI section. Click to see which CSS concept (Flexbox, Grid, position sticky, overflow-x scroll) or JS concept (fetch API, event delegation, classList.toggle) makes that UI work</li>
+                        <li><strong>Shared Tip System</strong> &mdash; tips.css + tips.js loaded on all 5 pages (homepage, order, admin, signin, signup) for consistent learning experience</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Key Features</h2>
+                    <ul>
+                        <li><strong>15 Restaurants with 51 Menu Items</strong> &mdash; Real food data with Unsplash images, cuisines, ratings, delivery times, and pricing</li>
+                        <li><strong>Zomato-Style UI</strong> &mdash; Orange + white theme, category pills, restaurant cards with ratings, sticky navbar, hero with search</li>
+                        <li><strong>8 Delivery Riders</strong> &mdash; Each with name, location, status, and current orders. MinHeap dispatches nearest available rider</li>
+                        <li><strong>Admin Dashboard</strong> &mdash; 7 interactive modules: Search, Restaurants, Orders, Rider Dispatch, Route Planner, Multi-Delivery, Trending &amp; Analytics</li>
+                        <li><strong>Auth Pages</strong> &mdash; Sign In (split layout, password toggle, Google button) and Sign Up (2-column grid, password strength meter)</li>
+                        <li><strong>5 Pages Total</strong> &mdash; Homepage (/), Order Food (/order), Admin (/admin), Sign In (/signin), Sign Up (/signup)</li>
+                    </ul>
+                </div>
+
+                <div class="detail-section">
+                    <h2>Challenges &amp; Learnings</h2>
+                    <ul>
+                        <li><strong>Trie vs Array.filter()</strong> &mdash; Initially used Array.filter() for search which was O(n) on every keystroke. Trie reduced it to O(k) prefix lookup, noticeably faster with 66+ items</li>
+                        <li><strong>Double-Toggle Bug</strong> &mdash; Learn panels had both onclick attribute AND event delegation, causing class to toggle ON then immediately OFF. Fixed by removing onclick, keeping only event delegation</li>
+                        <li><strong>Emoji Rendering Issues</strong> &mdash; Emoji icons rendered inconsistently across browsers. Replaced all emojis with inline SVG icons for consistent UI</li>
+                        <li><strong>Fixed Positioning + Code Tips</strong> &mdash; Adding position:relative to fixed-positioned topbar/sidebar broke their layout. Learned that code-tip popups must work without modifying parent positioning</li>
+                        <li><strong>Shared vs Page-Specific CSS/JS</strong> &mdash; Started with code-tip styles duplicated in each page's CSS. Refactored into shared tips.css + tips.js loaded across all 5 pages</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-sidebar">
+                <div class="sidebar-card">
+                    <h3>Project Info</h3>
+                    <div class="info-row"><span class="label">Type</span><span class="value">Full-Stack + DSA</span></div>
+                    <div class="info-row"><span class="label">Role</span><span class="value">Solo Developer</span></div>
+                    <div class="info-row"><span class="label">Port</span><span class="value">localhost:3006</span></div>
+                    <div class="info-row"><span class="label">Restaurants</span><span class="value">15</span></div>
+                    <div class="info-row"><span class="label">Menu Items</span><span class="value">51</span></div>
+                    <div class="info-row"><span class="label">Riders</span><span class="value">8</span></div>
+                    <div class="info-row"><span class="label">Algorithms</span><span class="value">7 DSA</span></div>
+                    <div class="info-row"><span class="label">Pages</span><span class="value">5</span></div>
+                    <div class="project-links">
+                        <a href="https://github.com/priyayadav200/smart-delivery" target="_blank" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                            View Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Express.js</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">REST API</span>
+                        <span class="tech-tag">Trie</span>
+                        <span class="tech-tag">MinHeap</span>
+                        <span class="tech-tag">MaxHeap</span>
+                        <span class="tech-tag">Dijkstra</span>
+                        <span class="tech-tag">Graph</span>
+                        <span class="tech-tag">Queue</span>
+                        <span class="tech-tag">Greedy</span>
+                        <span class="tech-tag">HashMap</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>DSA Complexity</h3>
+                    <div class="info-row"><span class="label">Trie Search</span><span class="value">O(k) prefix</span></div>
+                    <div class="info-row"><span class="label">Heap Extract</span><span class="value">O(log n)</span></div>
+                    <div class="info-row"><span class="label">Dijkstra</span><span class="value">O((V+E) log V)</span></div>
+                    <div class="info-row"><span class="label">Queue Ops</span><span class="value">O(1)</span></div>
+                    <div class="info-row"><span class="label">HashMap</span><span class="value">O(1) avg</span></div>
+                    <div class="info-row"><span class="label">Greedy</span><span class="value">O(n&sup2;)</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>API Endpoints</h3>
+                    <div class="code-snippet-box">
+                        <code>GET /api/restaurants
+GET /api/restaurants/:id
+GET /api/menu/:restaurantId
+GET /api/search?q=paneer
+GET /api/trending
+POST /api/orders
+GET /api/riders
+POST /api/dispatch
+GET /api/route?from=A&to=B
+POST /api/multi-delivery</code>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>How to Run</h3>
+                    <div class="code-snippet-box">
+                        <code>git clone github.com/priyayadav200/smart-delivery
+cd smart-delivery
+npm install
+node server.js
+<span class="c-comment"># Open localhost:3006</span></code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <p>Designed & Built by <strong>Priya Yadav</strong> &mdash; 2026</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => { navLinks.classList.toggle('active'); });
+</script>
+</body>
+</html>
