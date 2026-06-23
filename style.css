@@ -293,8 +293,9 @@ img { max-width: 100%; }
 }
 .detail-section p { color: var(--text-sec); line-height: 1.8; margin-bottom: 10px; }
 .detail-section strong { color: var(--text); }
-.detail-section ul { padding: 0; list-style: none; }
-.detail-section li {
+.detail-section ul { padding: 0 !important; margin: 0 !important; list-style: none !important; }
+.detail-section ul li {
+    list-style-type: none !important;
     font-size: 0.88rem; color: var(--text-sec);
     padding: 7px 0 7px 18px; position: relative; line-height: 1.6;
     border-bottom: 1px solid #f5f5f5;
